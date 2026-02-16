@@ -1,0 +1,637 @@
+/* RESET E VARIÁVEIS */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+:root {
+    --cor-fundo: #0a0a0a;
+    --cor-principal: #151515;
+    --cor-detalhe: #efbf04; /* Dourado vibrante */
+    --cor-texto-puro: #ffffff;
+    --cor-texto-suave: #d1d1d1;
+    --fonte-titulo: 'Oswald', sans-serif;
+    --fonte-corpo: 'Montserrat', sans-serif;
+    --fonte-logo: 'Playfair Display', serif;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    margin: 0;
+    padding: 0;
+    width: 100%;
+    min-height: 100vh;
+    /* Cores do gradiente: Preto absoluto e Cinza Grafite */
+    background: linear-gradient(-45deg, #000000, #0f0f0f, #1a1a1a, #050505);
+    background-size: 400% 400%;
+    animation: gradientBG 10s ease infinite;
+    color: var(--cor-texto-puro);
+    font-family: var(--fonte-corpo);
+    overflow-x: hidden; /* Evita barra de rolagem lateral */
+}
+
+/* Garante que nada bloqueie a visão do fundo */
+main, section, .zigue-zague {
+    background: transparent !important;
+}
+
+/* A mágica do movimento */
+@keyframes gradientBG {
+    0% {
+        background-position: 0% 50%;
+    }
+    50% {
+        background-position: 100% 50%;
+    }
+    100% {
+        background-position: 0% 50%;
+    }
+}
+
+.container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 40px;
+}
+
+/* HEADER */
+.header {
+    background-color: rgba(10, 10, 10, 0.95);
+    border-bottom: 2px solid var(--cor-detalhe);
+    padding: 15px 0;
+    position: fixed;
+    width: 100%;
+    top: 0;
+    z-index: 1000;
+}
+
+.nav-container {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.logo h1 {
+    font-family: var(--fonte-logo);
+    font-size: 1.6rem;
+    letter-spacing: 2px;
+}
+
+.logo span { color: var(--cor-detalhe); }
+
+.logo p {
+    font-size: 0.6rem;
+    text-transform: uppercase;
+    letter-spacing: 3px;
+    color: #888;
+}
+
+.nav-list {
+    display: flex;
+    list-style: none;
+    gap: 30px;
+    align-items: center;
+}
+
+.nav-list a {
+    text-decoration: none;
+    color: var(--cor-texto-puro);
+    font-family: var(--fonte-titulo);
+    text-transform: uppercase;
+    font-size: 0.9rem;
+    transition: 0.3s;
+}
+
+.nav-list a:hover { color: var(--cor-detalhe); }
+
+.btn-agendar {
+    background: var(--cor-detalhe);
+    color: #000 !important;
+    padding: 8px 18px;
+    border-radius: 4px;
+}
+
+/* MAIN / ZIGUE-ZAGUE */
+main { padding-top: 100px; }
+
+.zigue-zague {
+    padding: 140px 0;
+    border-bottom: 1px solid #1a1a1a;
+}
+
+.zig-item {
+    display: flex;
+    align-items: center;
+    gap: 80px;
+}
+
+.zigue-zague.reverse .zig-item {
+    flex-direction: row-reverse;
+}
+
+.content { flex: 1; }
+
+.titulo-secao {
+    font-family: var(--fonte-titulo);
+    font-size: 3.5rem;
+    text-transform: uppercase;
+    margin-bottom: 30px;
+}
+
+.titulo-secao span { color: var(--cor-detalhe); }
+
+.content p {
+    font-size: 1.15rem;
+    color: var(--cor-texto-suave);
+    margin-bottom: 25px;
+    font-weight: 300;
+}
+
+.image-box {
+    flex: 1;
+    min-height: 500px;
+    background-size: cover;
+    background-position: center;
+    background-color: #1a1a1a;
+    border: 1px solid #333;
+    box-shadow: 25px 25px 0px var(--cor-detalhe);
+}
+
+/* COMPONENTES */
+.btn-detalhe {
+    display: inline-block;
+    padding: 12px 30px;
+    border: 2px solid var(--cor-detalhe);
+    color: var(--cor-texto-puro);
+    text-decoration: none;
+    font-family: var(--fonte-titulo);
+    text-transform: uppercase;
+    transition: 0.3s;
+}
+
+.btn-detalhe:hover {
+    background: var(--cor-detalhe);
+    color: #000;
+}
+
+.btn-whatsapp {
+    display: inline-block;
+    padding: 15px 35px;
+    background: #25d366;
+    color: #fff;
+    text-decoration: none;
+    font-weight: bold;
+    border-radius: 50px;
+    transition: 0.3s;
+}
+
+.btn-whatsapp:hover { transform: scale(1.05); }
+
+.preco-destaque {
+    display: block;
+    font-family: var(--fonte-titulo);
+    font-size: 1.8rem;
+    color: var(--cor-detalhe);
+    border-left: 5px solid var(--cor-detalhe);
+    padding-left: 20px;
+    margin-top: 30px;
+}
+
+/* RESPONSIVO */
+@media (max-width: 900px) {
+    .zigue-zague { padding: 80px 0; }
+    
+    .zig-item, .zigue-zague.reverse .zig-item {
+        flex-direction: column !important;
+        text-align: center;
+        gap: 40px;
+    }
+
+    .image-box {
+        width: 100%;
+        min-height: 350px;
+        box-shadow: 15px 15px 0px var(--cor-detalhe);
+    }
+
+    .titulo-secao { font-size: 2.5rem; }
+
+    .nav-list { display: none; } /* Simplificação para o modelo */
+}
+/* FOOTER */
+.footer {
+    background-color: #050505;
+    padding: 80px 0 20px;
+    border-top: 2px solid var(--cor-detalhe);
+    color: var(--cor-texto-puro);
+}
+
+.footer-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 50px;
+    margin-bottom: 50px;
+}
+
+.footer-box h3 {
+    font-family: var(--fonte-titulo);
+    text-transform: uppercase;
+    color: var(--cor-detalhe);
+    margin-bottom: 20px;
+    font-size: 1.4rem;
+}
+
+.footer-box ul {
+    list-style: none;
+}
+
+.footer-box ul li {
+    margin-bottom: 10px;
+    color: var(--cor-texto-suave);
+}
+
+.footer-desc {
+    margin-top: 15px;
+    font-size: 0.9rem;
+    color: #777;
+    max-width: 300px;
+}
+
+/* Links Sociais */
+.sociais {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    margin-bottom: 20px;
+}
+
+.social-link {
+    color: var(--cor-texto-puro);
+    text-decoration: none;
+    font-weight: bold;
+    font-size: 0.9rem;
+    transition: 0.3s;
+    display: flex;
+    align-items: center;
+}
+
+.social-link:before {
+    content: '→';
+    margin-right: 8px;
+    color: var(--cor-detalhe);
+}
+
+.social-link:hover {
+    color: var(--cor-detalhe);
+    padding-left: 10px;
+}
+
+/* Copyright */
+.footer-bottom {
+    text-align: center;
+    border-top: 1px solid #111;
+    padding-top: 30px;
+    font-size: 0.8rem;
+    color: #444;
+}
+
+.footer-bottom strong {
+    color: var(--cor-detalhe);
+}
+
+/* Ajuste Mobile */
+@media (max-width: 768px) {
+    .footer {
+        text-align: center;
+    }
+    .footer-grid {
+        gap: 40px;
+    }
+    .social-link {
+        justify-content: center;
+    }
+}
+/* Configuração do Container das Ondas */
+main {
+    position: relative;
+    overflow: hidden; /* Garante que as ondas não saiam das bordas */
+    background: #0a0a0a; /* Fundo base */
+}
+
+.ocean {
+    height: 100%;
+    width: 100%;
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    z-index: -1; /* Fica atrás do conteúdo */
+    opacity: 0.3; /* Deixa as ondas sutis para não atrapalhar a leitura */
+}
+
+.wave {
+    background: url('https://s3-us-west-2.amazonaws.com/s.cdpn.io/85486/wave.svg') repeat-x;
+    position: absolute;
+    top: -150px; /* Inverte a onda para o topo ou ajuste para bottom se preferir */
+    width: 6400px;
+    height: 100%;
+    animation: wave 20s cubic-bezier(0.36, 0.45, 0.63, 0.53) infinite;
+    transform: translate3d(0, 0, 0);
+}
+
+.wave:nth-of-type(2) {
+    top: -160px;
+    animation: wave 15s cubic-bezier(0.36, 0.45, 0.63, 0.53) -0.125s infinite, swell 15s ease -1.25s infinite;
+    opacity: 1;
+}
+
+.wave:nth-of-type(3) {
+    top: -140px;
+    animation: wave 25s cubic-bezier(0.36, 0.45, 0.63, 0.53) -0.5s infinite, swell 25s ease -2s infinite;
+    opacity: 0.5;
+}
+
+/* Animações das Ondas */
+@keyframes wave {
+    0% { transform: translateX(0); }
+    100% { transform: translateX(-1600px); }
+}
+
+@keyframes swell {
+    0%, 100% { transform: translateY(-25px); }
+    50% { transform: translateY(5px); }
+}
+
+/* Garante que o conteúdo das seções apareça acima das ondas */
+.zigue-zague {
+    position: relative;
+    z-index: 1;
+    background: transparent !important;
+}/* --- ESTILOS GERAIS --- */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+:root {
+    --cor-fundo: #0a0a0a;
+    --cor-detalhe: #efbf04;
+    --cor-texto-puro: #ffffff;
+    --cor-texto-suave: #d1d1d1;
+    --fonte-titulo: 'Oswald', sans-serif;
+    --fonte-corpo: 'Montserrat', sans-serif;
+}
+
+body {
+    background-color: var(--cor-fundo);
+    font-family: var(--fonte-corpo);
+    color: var(--cor-texto-puro);
+    overflow-x: hidden;
+}
+
+/* --- CONTAINER MAIN COM AS ONDAS --- */
+main {
+    position: relative;
+    background: #050505;
+    padding-top: 100px;
+    overflow: hidden; /* Corta as ondas que saem da tela */
+}
+
+/* Criando as Ondas com CSS Puro */
+.bg-waves {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    z-index: 1;
+    pointer-events: none;
+}
+
+/* Cada "Onda" é um círculo gigante que gira e se move */
+.bg-waves::before,
+.bg-waves::after {
+    content: "";
+    position: absolute;
+    width: 200vw;
+    height: 200vw;
+    top: -150vw;
+    left: -50vw;
+    background-color: rgba(239, 191, 4, 0.05); /* Dourado bem suave */
+    border-radius: 45%; /* Isso cria o formato de onda ao girar */
+    animation: waves 15s linear infinite;
+}
+
+.bg-waves::after {
+    background-color: rgba(255, 255, 255, 0.02); /* Onda branca quase invisível */
+    top: -152vw;
+    border-radius: 40%;
+    animation: waves 20s linear infinite;
+}
+
+@keyframes waves {
+    from { transform: rotate(0deg); }
+    to { transform: rotate(360deg); }
+}
+
+/* --- SEÇÕES (ZIGUE-ZAGUE) --- */
+.zigue-zague {
+    position: relative;
+    z-index: 10; /* Fica acima das ondas */
+    padding: 160px 0;
+    border-bottom: 1px solid rgba(255,255,255,0.05);
+    background: transparent !important;
+}
+
+.container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 40px;
+}
+
+.zig-item {
+    display: flex;
+    align-items: center;
+    gap: 80px;
+}
+
+.zigue-zague.reverse .zig-item {
+    flex-direction: row-reverse;
+}
+
+/* --- TEXTOS E CONTEÚDO --- */
+.titulo-secao {
+    font-family: var(--fonte-titulo);
+    font-size: 3.5rem;
+    text-transform: uppercase;
+    margin-bottom: 30px;
+}
+
+.titulo-secao span { color: var(--cor-detalhe); }
+
+.content p {
+    font-size: 1.15rem;
+    color: var(--cor-texto-suave);
+    margin-bottom: 25px;
+    font-weight: 300;
+}
+
+/* --- IMAGENS --- */
+.image-box {
+    flex: 1;
+    min-height: 500px;
+    background-size: cover;
+    background-position: center;
+    border: 1px solid #333;
+    box-shadow: 25px 25px 0px var(--cor-detalhe);
+    transition: 0.5s;
+}
+
+/* --- BOTÕES --- */
+.btn-detalhe {
+    display: inline-block;
+    padding: 12px 30px;
+    border: 2px solid var(--cor-detalhe);
+    color: var(--cor-texto-puro);
+    text-decoration: none;
+    font-family: var(--fonte-titulo);
+    text-transform: uppercase;
+    transition: 0.3s;
+}
+
+.btn-detalhe:hover {
+    background: var(--cor-detalhe);
+    color: #000;
+}
+
+.btn-whatsapp {
+    display: inline-block;
+    padding: 15px 35px;
+    background: #25d366;
+    color: #fff;
+    text-decoration: none;
+    font-weight: bold;
+    border-radius: 50px;
+}
+
+.preco-destaque {
+    display: block;
+    font-family: var(--fonte-titulo);
+    font-size: 1.8rem;
+    color: var(--cor-detalhe);
+    border-left: 5px solid var(--cor-detalhe);
+    padding-left: 20px;
+    margin-top: 30px;
+}
+
+/* --- RESPONSIVIDADE CELULAR --- */
+@media (max-width: 900px) {
+    .zigue-zague { padding: 80px 0; }
+    
+    .zig-item {
+        flex-direction: column !important;
+        text-align: center;
+        gap: 40px;
+    }
+
+    .image-box {
+        width: 100%;
+        min-height: 300px;
+        box-shadow: 15px 15px 0px var(--cor-detalhe);
+    }
+
+    .titulo-secao { font-size: 2.5rem; }
+}
+
+/* Classes para a animação de Scroll */
+.reveal {
+    opacity: 0;
+    transform: translateY(50px);
+    transition: all 1s ease-out;
+}
+
+.reveal.active {
+    opacity: 1;
+    transform: translateY(0);
+}
+.cortes-header {
+    text-align: center;
+    max-width: 800px;
+    margin: 0 auto 50px;
+}
+
+.slider-container {
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+    margin-top: 30px;
+}
+
+.slider-wrapper {
+    width: 90%;
+    overflow: hidden;
+    border: 2px solid var(--cor-detalhe);
+    border-radius: 10px;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+}
+
+.slider-track {
+    display: flex;
+    transition: transform 0.5s ease-in-out;
+}
+
+.slide {
+    min-width: 33.333%; /* Mostra 3 imagens por vez no desktop */
+    height: 400px;
+    padding: 10px;
+}
+
+.slide img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    border-radius: 5px;
+    filter: grayscale(30%);
+    transition: 0.3s;
+}
+
+.slide img:hover {
+    filter: grayscale(0%);
+    transform: scale(1.02);
+}
+
+/* Botões de Navegação */
+.slider-btn {
+    background: var(--cor-detalhe);
+    border: none;
+    color: #000;
+    font-size: 2rem;
+    padding: 15px;
+    cursor: pointer;
+    z-index: 100;
+    border-radius: 50%;
+    width: 50px;
+    height: 50px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: absolute;
+    transition: 0.3s;
+}
+
+.slider-btn:hover { background: #fff; }
+.prev { left: 0; }
+.next { right: 0; }
+
+/* Ajuste Celular */
+@media (max-width: 768px) {
+    .slide { min-width: 100%; } /* Mostra 1 imagem por vez no celular */
+    .slider-wrapper { width: 100%; }
+}
